@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d1afyrdywx5ov"]
+
+[ext_resource type="Texture2D" uid="uid://y7argox2ogvk" path="res://assets/spikes.png" id="1_bq41e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0crws"]
+size = Vector2(8, 16)
+
+[node name="spike" type="Area2D" unique_id=943848280]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=387645654]
+position = Vector2(4, 0)
+shape = SubResource("RectangleShape2D_0crws")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=118016135]
+texture_filter = 1
+texture = ExtResource("1_bq41e")
+hframes = 4
+frame = 1

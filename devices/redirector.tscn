@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c74qhlhoo7g5t"]
+
+[ext_resource type="SpriteFrames" uid="uid://cvx6wtdktah51" path="res://devices/redirector.tres" id="1_hb2dk"]
+[ext_resource type="Script" uid="uid://d2qievuwhiydn" path="res://devices/redirector.gd" id="1_ur3cm"]
+[ext_resource type="AudioStream" uid="uid://r7uhii1ud30u" path="res://assets/sounds/redirector.wav" id="3_hi50a"]
+[ext_resource type="Script" uid="uid://bydebai7f3uja" path="res://Sounds/AudioPlayerClass.gd" id="4_xxo0v"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jngir"]
+radius = 24.0
+
+[node name="Redirector" type="Area2D" unique_id=1611254674]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_ur3cm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551160657]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("1_hb2dk")
+animation = &"clockwise"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1515283826]
+shape = SubResource("CircleShape2D_jngir")
+
+[node name="CAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=568234997]
+stream = ExtResource("3_hi50a")
+volume_db = -5.0
+pitch_scale = 2.0
+max_polyphony = 2
+script = ExtResource("4_xxo0v")
+metadata/_custom_type_script = "uid://bydebai7f3uja"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

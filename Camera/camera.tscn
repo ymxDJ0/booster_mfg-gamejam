@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c4yybqefckunh"]
+
+[ext_resource type="Script" uid="uid://3sbguhhigai2" path="res://Camera/camera.gd" id="1_alp8d"]
+
+[node name="Camera2D" type="Camera2D" unique_id=597940079 node_paths=PackedStringArray("topleft", "botright")]
+zoom = Vector2(2, 2)
+script = ExtResource("1_alp8d")
+topleft = NodePath("Limits/topLeft")
+botright = NodePath("Limits/botRigth")
+
+[node name="Limits" type="Node" parent="." unique_id=1943545002]
+
+[node name="topLeft" type="Marker2D" parent="Limits" unique_id=441483206]
+
+[node name="botRigth" type="Marker2D" parent="Limits" unique_id=74956019]

@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cvx6wtdktah51"]
+
+[ext_resource type="Texture2D" uid="uid://bled2qe7dr0fr" path="res://assets/wheelThing.png" id="1_f0t5y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldjey"]
+atlas = ExtResource("1_f0t5y")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brtse"]
+atlas = ExtResource("1_f0t5y")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0c7p"]
+atlas = ExtResource("1_f0t5y")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3w6r"]
+atlas = ExtResource("1_f0t5y")
+region = Rect2(32, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ldjey")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brtse")
+}],
+"loop": 1,
+"name": &"anticlockwise",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0c7p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3w6r")
+}],
+"loop": 1,
+"name": &"clockwise",
+"speed": 5.0
+}]

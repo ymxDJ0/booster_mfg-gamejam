@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cyqu8plsy78mi"]
+
+[ext_resource type="Texture2D" uid="uid://s8pv3lx33wer" path="res://assets/background.png" id="1_nltu7"]
+
+[sub_resource type="GDScript" id="GDScript_o5w3e"]
+script/source = "extends Parallax2D
+
+func _enter_tree() -> void:
+	visible = true
+"
+
+[node name="background" type="Parallax2D" unique_id=272786682]
+visible = false
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+scroll_scale = Vector2(0.02, 0.02)
+scroll_offset = Vector2(500, 360)
+script = SubResource("GDScript_o5w3e")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1837720191]
+modulate = Color(0.4509804, 0.43529412, 0.50980395, 1)
+texture_filter = 1
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_nltu7")

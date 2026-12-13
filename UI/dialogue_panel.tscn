@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://cq52p4neelxg0"]
+
+[ext_resource type="Script" uid="uid://dxbx3a7msoe0f" path="res://UI/dialogue_panel.gd" id="1_4b0c0"]
+[ext_resource type="AudioStream" uid="uid://cddx751bknluq" path="res://assets/sounds/panel.wav" id="2_fqmgr"]
+[ext_resource type="AudioStream" uid="uid://bolj3ebrs3xjg" path="res://assets/sounds/typing.wav" id="3_vg6pu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jngir"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.003952484, 0.005363715, 0.012407309, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.7611901, 0.84265846, 0.9930604, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="dialoguePanel" type="CanvasLayer" unique_id=1250898456]
+script = ExtResource("1_4b0c0")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1100555003]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -504.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1686287298]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_jngir")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer" unique_id=1240194363]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="speaker" type="RichTextLabel" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1482341996]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="body" type="RichTextLabel" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1874148322]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="bobber" type="RichTextLabel" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1617165141]
+layout_mode = 2
+size_flags_vertical = 10
+bbcode_enabled = true
+text = "[wave]-"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="panel" type="AudioStreamPlayer" parent="." unique_id=1219468766]
+stream = ExtResource("2_fqmgr")
+
+[node name="typing" type="AudioStreamPlayer" parent="." unique_id=1036736168]
+stream = ExtResource("3_vg6pu")
+volume_db = -5.0
+pitch_scale = 1.5
+
+[node name="letter" type="Timer" parent="." unique_id=1002870386]
+wait_time = 0.030000000000000002

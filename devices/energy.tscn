@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bufi8uvdgij5l"]
+
+[ext_resource type="Script" uid="uid://ch538mjoahqrb" path="res://devices/energy.gd" id="1_j5poy"]
+[ext_resource type="Texture2D" uid="uid://b2uwq8ih7um8v" path="res://assets/battery.png" id="1_ocu46"]
+[ext_resource type="AudioStream" uid="uid://ckoeytw3g478y" path="res://assets/sounds/pop.wav" id="3_08o1r"]
+[ext_resource type="Script" uid="uid://bydebai7f3uja" path="res://Sounds/AudioPlayerClass.gd" id="4_kme4r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7js0"]
+atlas = ExtResource("1_ocu46")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4iecn"]
+atlas = ExtResource("1_ocu46")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5poy"]
+atlas = ExtResource("1_ocu46")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_08o1r"]
+atlas = ExtResource("1_ocu46")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jngir"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7js0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4iecn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5poy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_08o1r")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jngir"]
+size = Vector2(56, 56)
+
+[node name="energy" type="Area2D" unique_id=1365818382]
+collision_layer = 64
+collision_mask = 2
+script = ExtResource("1_j5poy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1707291426]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_jngir")
+autoplay = "default"
+frame = 3
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1866499453]
+shape = SubResource("RectangleShape2D_jngir")
+
+[node name="CAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=2083137724]
+stream = ExtResource("3_08o1r")
+volume_db = -2.0
+pitch_scale = 2.5
+script = ExtResource("4_kme4r")
+metadata/_custom_type_script = "uid://bydebai7f3uja"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

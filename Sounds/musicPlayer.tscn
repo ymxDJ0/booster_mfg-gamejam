@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ynlq3txw5w5b"]
+
+[ext_resource type="AudioStream" uid="uid://c7rrcqqm0swdl" path="res://assets/sounds/musicTemp.wav" id="1_y4j08"]
+[ext_resource type="Script" uid="uid://cdlfsjeyv5pwn" path="res://Sounds/music_player.gd" id="2_y4j08"]
+
+[node name="Music" type="AudioStreamPlayer" unique_id=240681025]
+stream = ExtResource("1_y4j08")
+volume_db = -15.0
+pitch_scale = 1.5
+autoplay = true
+script = ExtResource("2_y4j08")
+type = 1
+metadata/_custom_type_script = "uid://bydebai7f3uja"

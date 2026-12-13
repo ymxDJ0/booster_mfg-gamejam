@@ -1,0 +1,62 @@
+[gd_resource type="TileSet" format=3 uid="uid://bhy7ge7l3wyqy"]
+
+[ext_resource type="Texture2D" uid="uid://d2dguw2lfgshb" path="res://assets/testtile.png" id="1_gqutn"]
+[ext_resource type="PackedScene" uid="uid://coiuj8ywme0sc" path="res://tiles/lava.tscn" id="2_ee5so"]
+[ext_resource type="Texture2D" uid="uid://dxjdwfks2nrjn" path="res://assets/arrow.png" id="3_8vvkg"]
+[ext_resource type="Texture2D" uid="uid://bij8frda1mhlk" path="res://assets/glass.png" id="3_ee5so"]
+[ext_resource type="PackedScene" uid="uid://bij3wtmq65t15" path="res://tiles/spikeUp.tscn" id="3_yjkx3"]
+[ext_resource type="PackedScene" uid="uid://c122q3y4iv5f7" path="res://tiles/spikeRight.tscn" id="4_amg4s"]
+[ext_resource type="PackedScene" uid="uid://d1afyrdywx5ov" path="res://tiles/spikeLeft.tscn" id="5_36fru"]
+[ext_resource type="PackedScene" uid="uid://tyjrcb1yjrlm" path="res://tiles/spikeDown.tscn" id="6_i6hwj"]
+[ext_resource type="Texture2D" uid="uid://bg1y7rc7las5i" path="res://assets/warningspike.png" id="7_amg4s"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jmoqh"]
+texture = ExtResource("1_gqutn")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_2s0wc"]
+resource_name = "obstacles"
+scenes/1/scene = ExtResource("2_ee5so")
+scenes/1/display_placeholder = true
+scenes/2/scene = ExtResource("3_yjkx3")
+scenes/3/scene = ExtResource("4_amg4s")
+scenes/4/scene = ExtResource("5_36fru")
+scenes/5/scene = ExtResource("6_i6hwj")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_36fru"]
+texture = ExtResource("7_amg4s")
+0:0/0 = 0
+0:0/0/z_index = -1
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3dvg1"]
+texture = ExtResource("3_8vvkg")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/z_index = -1
+1:0/0 = 0
+1:0/0/z_index = -1
+2:0/0 = 0
+2:0/0/z_index = -1
+3:0/0 = 0
+3:0/0/z_index = -1
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8vvkg"]
+texture = ExtResource("3_ee5so")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, -8, -7, 8, 7, 8, 7, -8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, -8, -7, 8, 7, 8, 7, -8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, -8, -7, 8, 7, 8, 7, -8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, -8, -7, 8, 7, 8, 7, -8)
+
+[resource]
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 2
+sources/0 = SubResource("TileSetAtlasSource_jmoqh")
+sources/1 = SubResource("TileSetScenesCollectionSource_2s0wc")
+sources/4 = SubResource("TileSetAtlasSource_8vvkg")
+sources/3 = SubResource("TileSetAtlasSource_3dvg1")
+sources/2 = SubResource("TileSetAtlasSource_36fru")

@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://coiuj8ywme0sc"]
+
+[ext_resource type="Texture2D" uid="uid://v660daim4wlm" path="res://assets/lava.png" id="1_uweak"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gj51x"]
+atlas = ExtResource("1_uweak")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0aiwm"]
+atlas = ExtResource("1_uweak")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xlcf"]
+atlas = ExtResource("1_uweak")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nh760"]
+atlas = ExtResource("1_uweak")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_773yy"]
+atlas = ExtResource("1_uweak")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ib7ge"]
+atlas = ExtResource("1_uweak")
+region = Rect2(0, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vn7o2"]
+atlas = ExtResource("1_uweak")
+region = Rect2(0, 96, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jngir"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gj51x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0aiwm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8xlcf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nh760")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_773yy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ib7ge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vn7o2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jngir"]
+size = Vector2(16, 8)
+
+[node name="lava" type="Area2D" unique_id=975516678]
+collision_layer = 4
+collision_mask = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=829664650]
+z_index = -1
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_jngir")
+autoplay = "default"
+frame = 4
+frame_progress = 0.0045853313
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=853059742]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_jngir")

@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dfrt1xl3qjg8b"]
+
+[ext_resource type="Texture2D" uid="uid://b2m6ye2rw524e" path="res://assets/tp.png" id="1_xj4od"]
+
+[sub_resource type="GDScript" id="GDScript_xj4od"]
+script/source = "extends Area2D
+
+@onready var colShape = $CollisionShape2D
+
+func _on_area_entered(_area: Area2D) -> void:
+	SignalBus.emit_signal(\"levelwin\")
+	colShape.set_deferred(\"disabled\",true)
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cg7no"]
+atlas = ExtResource("1_xj4od")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pttd0"]
+atlas = ExtResource("1_xj4od")
+region = Rect2(32, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qt7p8"]
+atlas = ExtResource("1_xj4od")
+region = Rect2(64, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahf06"]
+atlas = ExtResource("1_xj4od")
+region = Rect2(0, 16, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkh42"]
+atlas = ExtResource("1_xj4od")
+region = Rect2(32, 16, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jngir"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cg7no")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pttd0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qt7p8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ahf06")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkh42")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0cit2"]
+size = Vector2(60, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fae7q"]
+size = Vector2(30, 33)
+
+[node name="goal" type="Area2D" unique_id=1724593266]
+collision_layer = 16
+collision_mask = 2
+script = SubResource("GDScript_xj4od")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=289090629]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_jngir")
+autoplay = "default"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=168862129]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1356798617]
+position = Vector2(0, 14)
+shape = SubResource("RectangleShape2D_0cit2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1850210898]
+position = Vector2(0, -5.5)
+shape = SubResource("RectangleShape2D_fae7q")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

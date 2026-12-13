@@ -1,0 +1,290 @@
+[gd_scene format=3 uid="uid://bvo6fxu7udkb"]
+
+[ext_resource type="Texture2D" uid="uid://cb4jh5jq7uw5q" path="res://thumbnail.png" id="1_chmv6"]
+[ext_resource type="Script" uid="uid://ddswvhm718vgq" path="res://menu/main_menu.gd" id="1_o5w3e"]
+[ext_resource type="Texture2D" uid="uid://cl4w0xodchxja" path="res://assets/exit.png" id="2_f5okj"]
+
+[node name="mainMenu" type="Control" unique_id=833935548]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_o5w3e")
+
+[node name="background" type="TextureRect" parent="." unique_id=1229033420]
+modulate = Color(0.68307734, 0.6830774, 0.68307734, 1)
+z_index = -1
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_chmv6")
+expand_mode = 3
+
+[node name="exitButton" type="Button" parent="." unique_id=722097150]
+modulate = Color(0.54509807, 0.54509807, 0.54509807, 0.5647059)
+texture_filter = 1
+layout_mode = 1
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(2, 2)
+mouse_filter = 1
+icon = ExtResource("2_f5okj")
+flat = true
+
+[node name="mainPage" type="Control" parent="." unique_id=716565921]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="mainPage" unique_id=1681446671]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -376.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 31
+theme_override_constants/margin_top = 31
+theme_override_constants/margin_right = 31
+theme_override_constants/margin_bottom = 259
+
+[node name="options" type="VBoxContainer" parent="mainPage/MarginContainer" unique_id=1896641940]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 102
+
+[node name="Credits" type="Button" parent="mainPage/MarginContainer/options" unique_id=1057633693]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 42
+text = "Credits"
+
+[node name="Settings" type="Button" parent="mainPage/MarginContainer/options" unique_id=1557765854]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 42
+text = "Settings"
+
+[node name="Play" type="Button" parent="mainPage/MarginContainer/options" unique_id=446825801]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 42
+text = " Play "
+
+[node name="CreditsPage" type="Control" parent="." unique_id=957143558]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1080.0
+offset_right = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CreditsPage" unique_id=360205314]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 160
+theme_override_constants/margin_top = 128
+theme_override_constants/margin_right = 160
+theme_override_constants/margin_bottom = 50
+
+[node name="options" type="VBoxContainer" parent="CreditsPage/MarginContainer" unique_id=2000336997]
+layout_mode = 2
+theme_override_constants/separation = 102
+
+[node name="Header" type="Label" parent="CreditsPage/MarginContainer/options" unique_id=1512754628]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Credits:"
+horizontal_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CreditsPage/MarginContainer/options" unique_id=708112952]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/line_separation = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "Game Made by [color=deepskyblue]Yamex[/color] (me)
+All Art was drawn by me using [color=webgreen]Piskel[/color] 0.14
+Sfx was made using my voice and [color=indigo]Audacity 4[/color]
+Font used : [color=red]Block[/color] By \"[color=gold]Xyyreau[/color]\"
+Music made using [color=yellow]Chrome Music Lab[/color]
+Made for the [color=purple]MFG Gambler's jam[/color] 2026
+Using the [img width=36]icon.svg[/img][wave][color=steelblue] Godot Engine[/color][/wave]."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="CreditsBack" type="Button" parent="CreditsPage/MarginContainer/options" unique_id=1795888343]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 32
+text = " Back "
+
+[node name="SettingsPage" type="Control" parent="." unique_id=254687102]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1080.0
+offset_right = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsPage" unique_id=1265925517]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 160
+theme_override_constants/margin_top = 128
+theme_override_constants/margin_right = 160
+theme_override_constants/margin_bottom = 50
+
+[node name="options" type="VBoxContainer" parent="SettingsPage/MarginContainer" unique_id=791482932]
+layout_mode = 2
+theme_override_constants/separation = 90
+
+[node name="Header" type="Label" parent="SettingsPage/MarginContainer/options" unique_id=1853497051]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Volume:"
+horizontal_alignment = 1
+
+[node name="volumeSliders" type="VBoxContainer" parent="SettingsPage/MarginContainer/options" unique_id=25572149]
+layout_mode = 2
+theme_override_constants/separation = 34
+
+[node name="music" type="VBoxContainer" parent="SettingsPage/MarginContainer/options/volumeSliders" unique_id=907112725]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsPage/MarginContainer/options/volumeSliders/music" unique_id=1969654924]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Music :"
+
+[node name="HSlider" type="HSlider" parent="SettingsPage/MarginContainer/options/volumeSliders/music" unique_id=1535226944]
+layout_mode = 2
+min_value = -20.0
+max_value = 20.0
+
+[node name="sfx" type="VBoxContainer" parent="SettingsPage/MarginContainer/options/volumeSliders" unique_id=1556953516]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="SettingsPage/MarginContainer/options/volumeSliders/sfx" unique_id=808282332]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Sound Effects :"
+
+[node name="HSlider2" type="HSlider" parent="SettingsPage/MarginContainer/options/volumeSliders/sfx" unique_id=737041991]
+layout_mode = 2
+min_value = -20.0
+max_value = 20.0
+
+[node name="SettingsBack" type="Button" parent="SettingsPage/MarginContainer/options" unique_id=1031805560]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme_override_font_sizes/font_size = 32
+text = " Back "
+
+[node name="LevelSelect" type="Control" parent="." unique_id=1337438404]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1080.0
+offset_right = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="LevelSelect" unique_id=1987459130]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 160
+theme_override_constants/margin_top = 128
+theme_override_constants/margin_right = 160
+theme_override_constants/margin_bottom = 50
+
+[node name="options" type="VBoxContainer" parent="LevelSelect/MarginContainer" unique_id=1882947351]
+layout_mode = 2
+theme_override_constants/separation = 90
+
+[node name="Header" type="Label" parent="LevelSelect/MarginContainer/options" unique_id=1427518367]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Level Select :"
+horizontal_alignment = 1
+
+[node name="levelContainer" type="GridContainer" parent="LevelSelect/MarginContainer/options" unique_id=1820795387]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 48
+theme_override_constants/v_separation = 16
+columns = 3
+
+[node name="levelBack" type="Button" parent="LevelSelect/MarginContainer/options" unique_id=769047091]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme_override_font_sizes/font_size = 32
+text = " Back "
+
+[node name="fadeIn" type="ColorRect" parent="." unique_id=234919631]
+visible = false
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="exitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="mainPage/MarginContainer/options/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="mainPage/MarginContainer/options/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="mainPage/MarginContainer/options/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CreditsPage/MarginContainer/options/CreditsBack" to="." method="back_to_main"]
+[connection signal="changed" from="SettingsPage/MarginContainer/options/volumeSliders/music/HSlider" to="." method="_on_music_volume_changed"]
+[connection signal="changed" from="SettingsPage/MarginContainer/options/volumeSliders/sfx/HSlider2" to="." method="_on_sfx_volume_changed"]
+[connection signal="pressed" from="SettingsPage/MarginContainer/options/SettingsBack" to="." method="back_to_main"]
+[connection signal="pressed" from="LevelSelect/MarginContainer/options/levelBack" to="." method="back_to_main"]

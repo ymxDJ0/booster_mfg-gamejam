@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bi5qrjg5dx23w"]
+
+[ext_resource type="Shader" uid="uid://bji6on1lfmpj7" path="res://devices/portalPallete.gdshader" id="1_0q6we"]
+[ext_resource type="Texture2D" uid="uid://b8505b0mldl4w" path="res://devices/portalPalletes.png" id="2_swugm"]
+[ext_resource type="Texture2D" uid="uid://cqqh3po16sdpm" path="res://assets/portal.png" id="3_3pigr"]
+[ext_resource type="Script" uid="uid://nyt5ou8iish6" path="res://devices/portal.gd" id="3_swugm"]
+[ext_resource type="AudioStream" uid="uid://cqq15nccrrgp4" path="res://assets/sounds/portal.wav" id="5_3pigr"]
+[ext_resource type="Script" uid="uid://bydebai7f3uja" path="res://Sounds/AudioPlayerClass.gd" id="6_12rmo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4y0xm"]
+shader = ExtResource("1_0q6we")
+shader_parameter/palette = ExtResource("2_swugm")
+shader_parameter/palette_size = 3.0
+shader_parameter/variant_count = 7.0
+shader_parameter/variant = 0.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0cit2"]
+radius = 8.0
+height = 48.0
+
+[node name="portal" type="Area2D" unique_id=1041015171]
+modulate = Color(0.5370113, 0.5370113, 0.5370113, 1)
+material = SubResource("ShaderMaterial_4y0xm")
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("3_swugm")
+type = 1
+
+[node name="front" type="Sprite2D" parent="." unique_id=1536147723]
+z_index = 1
+texture_filter = 1
+use_parent_material = true
+scale = Vector2(2, 2)
+texture = ExtResource("3_3pigr")
+hframes = 2
+frame = 1
+
+[node name="back" type="Sprite2D" parent="." unique_id=987612286]
+z_index = -1
+texture_filter = 1
+use_parent_material = true
+scale = Vector2(2, 2)
+texture = ExtResource("3_3pigr")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1207515107]
+shape = SubResource("CapsuleShape2D_0cit2")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="." unique_id=1020157923]
+stream = ExtResource("5_3pigr")
+volume_db = 5.0
+max_polyphony = 2
+script = ExtResource("6_12rmo")
+metadata/_custom_type_script = "uid://bydebai7f3uja"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

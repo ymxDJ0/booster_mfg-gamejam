@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dhfxdeqxynaro"]
+
+[ext_resource type="Script" uid="uid://wvmcwie63qt2" path="res://menu/completion_screen.gd" id="1_trpvy"]
+[ext_resource type="Texture2D" uid="uid://cb4jh5jq7uw5q" path="res://thumbnail.png" id="2_8k0rv"]
+
+[sub_resource type="Gradient" id="Gradient_aaho8"]
+offsets = PackedFloat32Array(0, 0.012048192, 1)
+colors = PackedColorArray(0.4312142, 1.6324223, 2.4118323, 1, 0.49812615, 1.3912998, 1.2254064, 1, 0.9529412, 0.53333336, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mxlw6"]
+gradient = SubResource("Gradient_aaho8")
+fill_to = Vector2(1, 1)
+
+[node name="completionScreen" type="CanvasLayer" unique_id=1496975763]
+script = ExtResource("1_trpvy")
+
+[node name="win" type="TextureRect" parent="." unique_id=519773734]
+self_modulate = Color(1, 1, 1, 0.69803923)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_mxlw6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="win" unique_id=1750583085]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -63.5
+offset_top = -29.0
+offset_right = 63.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="RichTextLabel" type="RichTextLabel" parent="win/VBoxContainer" unique_id=1731950842]
+layout_mode = 2
+theme_override_constants/line_separation = 4
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[wave]All Levels Complete![/wave]
+Total Attempts: "
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+autowrap_trim_flags = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="menu" type="Button" parent="win/VBoxContainer" unique_id=119850182]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+text = "[ menu ]"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=371740672]
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_8k0rv")
+
+[connection signal="pressed" from="win/VBoxContainer/menu" to="." method="_on_menu_pressed"]
